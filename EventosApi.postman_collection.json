@@ -1,0 +1,674 @@
+{
+  "info": {
+    "name": "EventosApi - CRUD (rode a coleção de cima para baixo)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Participantes",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Participantes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Participantes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Buscar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Participantes/1",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Participantes",
+                "1"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Criar (vira Id 5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Participantes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Participantes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Elisa Rocha\",\n  \"email\": \"elisa@email.com\",\n  \"telefone\": \"(11) 90000-0005\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar Id 5",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Participantes/5",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Participantes",
+                "5"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Elisa Rocha Lima\",\n  \"email\": \"elisa@email.com\",\n  \"telefone\": \"(11) 90000-0055\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remover Id 5",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Participantes/5",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Participantes",
+                "5"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Eventos",
+      "item": [
+        {
+          "name": "Listar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Filtrar (Publicado, organizador 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos?status=Publicado&organizadorId=1",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "Publicado"
+                },
+                {
+                  "key": "organizadorId",
+                  "value": "1"
+                }
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Buscar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/1",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "1"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Inscritos do evento 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/1/Inscricoes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "1",
+                "Inscricoes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Resumo do evento 1 (vagas/receita)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/1/Resumo",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "1",
+                "Resumo"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Criar (vira Id 4, nasce em Rascunho)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Eventos",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Meetup de Dados\",\n  \"descricao\": \"Encontro mensal da comunidade de dados.\",\n  \"dataInicio\": \"2027-06-10T19:00:00Z\",\n  \"dataFim\": \"2027-06-10T22:00:00Z\",\n  \"preco\": 25.5,\n  \"capacidadeMaxima\": 100,\n  \"organizadorId\": 1,\n  \"localId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Atualizar Id 4",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Meetup de Dados e IA\",\n  \"descricao\": \"Encontro mensal da comunidade de dados.\",\n  \"dataInicio\": \"2027-06-10T19:00:00Z\",\n  \"dataFim\": \"2027-06-10T22:00:00Z\",\n  \"preco\": 25.5,\n  \"capacidadeMaxima\": 120,\n  \"organizadorId\": 1,\n  \"localId\": 1,\n  \"status\": \"Rascunho\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Publicar Id 4",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/4/Publicar",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "4",
+                "Publicar"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Cancelar Id 4",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/4/Cancelar",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "4",
+                "Cancelar"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Remover Id 4",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/4",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "4"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Inscricoes",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Filtrar por evento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes?eventoId=1&status=Confirmada",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes"
+              ],
+              "query": [
+                {
+                  "key": "eventoId",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "Confirmada"
+                }
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Buscar por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes/1",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes",
+                "1"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Inscrever participante 4 no evento 1 (vira Id 5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventoId\": 1,\n  \"participanteId\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Check-in (presença) Id 5",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes/5",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes",
+                "5"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Confirmada\",\n  \"presente\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Remover Id 5",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes/5",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes",
+                "5"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Erros esperados",
+      "item": [
+        {
+          "name": "Evento inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5180/Eventos/999",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos",
+                "999"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            }
+          }
+        },
+        {
+          "name": "Capacidade maior que o local (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Eventos",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Meetup de Dados\",\n  \"descricao\": \"Encontro mensal da comunidade de dados.\",\n  \"dataInicio\": \"2027-06-10T19:00:00Z\",\n  \"dataFim\": \"2027-06-10T22:00:00Z\",\n  \"preco\": 25.5,\n  \"capacidadeMaxima\": 900,\n  \"organizadorId\": 1,\n  \"localId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Data fim antes do início (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Eventos",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Eventos"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Meetup de Dados\",\n  \"descricao\": \"Encontro mensal da comunidade de dados.\",\n  \"dataInicio\": \"2027-06-10T19:00:00Z\",\n  \"dataFim\": \"2027-06-10T10:00:00Z\",\n  \"preco\": 25.5,\n  \"capacidadeMaxima\": 100,\n  \"organizadorId\": 1,\n  \"localId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inscrição em evento Rascunho (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventoId\": 3,\n  \"participanteId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Inscrição duplicada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5180/Inscricoes",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "Inscricoes"
+              ],
+              "protocol": "http",
+              "port": "5180"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventoId\": 1,\n  \"participanteId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
